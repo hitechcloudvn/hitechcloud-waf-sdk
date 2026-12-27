@@ -26,7 +26,7 @@ composer require hitechcloudvn/waf-sdk
 
 ### Go
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-waf-sdk/go
+go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
 ```
 
 ### Java (Maven)
