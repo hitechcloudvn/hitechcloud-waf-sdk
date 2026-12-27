@@ -24,7 +24,7 @@ tấn công, thống kê, báo cáo, cảnh báo, license...) đều mở ra qua
 | Node.js / TypeScript | `@hitechcloudvn/waf-sdk` (npm) | ✅ |
 | Python | `hitechcloud-waf` (PyPI) | ✅ |
 | PHP | `hitechcloudvn/waf-sdk` (Composer) | ✅ |
-| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/go` | ✅ |
+| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go` | ✅ |
 | Java | `vn.hitechcloud:waf-sdk` (Maven) | ✅ |
 
 ## Luồng xác thực

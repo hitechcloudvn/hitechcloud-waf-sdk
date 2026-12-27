@@ -24,7 +24,7 @@ statistics, reports, alarms, licensing and more) is exposed through a REST API.
 | Node.js / TypeScript | `@hitechcloudvn/waf-sdk` (npm) | ✅ |
 | Python | `hitechcloud-waf` (PyPI) | ✅ |
 | PHP | `hitechcloudvn/waf-sdk` (Composer) | ✅ |
-| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/go` | ✅ |
+| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go` | ✅ |
 | Java | `vn.hitechcloud:waf-sdk` (Maven) | ✅ |
 
 ## Authentication flow

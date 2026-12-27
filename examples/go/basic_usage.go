@@ -1,14 +1,14 @@
 // HiTechCloud WAF SDK — Go example / Ví dụ Go
 //
 // Run: / Cách chạy:
-//   go mod init example && go get github.com/hitechcloudvn/hitechcloud-waf-sdk/go
+//   go mod init example && go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
 //   go run basic_usage.go
 package main
 
 import (
 	"fmt"
 
-	waf "github.com/hitechcloudvn/hitechcloud-waf-sdk/go"
+	waf "github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go"
 )
 
 func main() {
