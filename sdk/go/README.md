@@ -5,7 +5,7 @@
 ---
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
+go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2
 ```
 
 ```go

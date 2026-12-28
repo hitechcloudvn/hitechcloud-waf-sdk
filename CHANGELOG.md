@@ -8,6 +8,12 @@ All notable changes to the HiTechCloud WAF SDK are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-12-29
+
+### Fixed
+- Go module path is now `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2` (Go requires the `/v2` suffix for major version 2; `sdk/go/v2.0.0` could not be fetched from proxy.golang.org).
+- Every package is versioned 2.0.1.
+
 ## [2.0.0] - 2026-12-29
 
 ### Changed (breaking)

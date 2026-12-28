@@ -11,7 +11,7 @@ User API https://api.hitechcloud.vn. 227 endpoints across 25 resource groups.
     sites = client.sites.list()
 """
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 __author__ = "HiTechCloud Vietnam"
 __email__ = "support@hitechcloud.vn"
 

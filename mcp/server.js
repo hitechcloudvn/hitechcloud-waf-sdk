@@ -27,7 +27,7 @@ const TOKEN = process.env.WAF_TOKEN;
 async function apiCall(method, path, body) {
   const headers = {
     "Content-Type": "application/json",
-    "User-Agent": "HiTechCloud-WAF-MCP/2.0.0",
+    "User-Agent": "HiTechCloud-WAF-MCP/2.0.1",
   };
   if (TOKEN) headers["Authorization"] = `Bearer ${TOKEN}`;
   const opts = { method, headers };
@@ -147,7 +147,7 @@ const HANDLERS = {
 
 async function main() {
   const server = new Server(
-    { name: "hitechcloud-waf", version: "2.0.0" },
+    { name: "hitechcloud-waf", version: "2.0.1" },
     { capabilities: { tools: {} } }
   );
 
