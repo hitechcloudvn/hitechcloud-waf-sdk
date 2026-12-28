@@ -13,7 +13,7 @@ pip install hitechcloud-waf
 ```python
 from hitechcloud_waf import WafClient
 
-client = WafClient(username="admin", password="********")   # CSRF -> login -> JWT
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********")   # CSRF -> login -> JWT
 
 # Sites
 sites = client.sites.list()
@@ -29,4 +29,3 @@ client.statistics.qps()
 client.events.list(params={"page": 1, "page_size": 50})
 ```
 
-Dùng môi trường thử nghiệm với `WafClient(sandbox=True, ...)`.

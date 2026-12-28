@@ -5,7 +5,7 @@
 import { WafClient, WafError } from "@hitechcloudvn/waf-sdk";
 
 async function main() {
-  const client = new WafClient({ username: "admin", password: "********" });
+  const client = new WafClient({ baseUrl: "https://waf.example.com", username: "admin", password: "********" });
   await client.login("admin", "********"); // CSRF -> login -> JWT / CSRF -> đăng nhập -> JWT
 
   try {

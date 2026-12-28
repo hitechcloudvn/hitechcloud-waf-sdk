@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class BasicUsage {
     public static void main(String[] args) {
-        WafClient client = new WafClient(null);
+        WafClient client = new WafClient(null, "https://waf.example.com", 30, 3);
         client.login("admin", "********", null); // CSRF -> login -> JWT / CSRF -> đăng nhập -> JWT
 
         // List sites / Liệt kê site

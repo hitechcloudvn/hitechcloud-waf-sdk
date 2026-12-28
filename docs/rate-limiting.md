@@ -22,5 +22,5 @@ configured number of attempts (`max_retries`, default 3). If it still fails, the
 `RateLimitError` with a `retry_after` attribute.
 
 ```python
-client = WafClient(username="admin", password="********", max_retries=5)
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********", max_retries=5)
 ```

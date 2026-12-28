@@ -12,6 +12,7 @@ use HiTechCloud\WAF\WafClient;
 use HiTechCloud\WAF\WafException;
 
 $client = new WafClient([
+    'base_url' => 'https://waf.example.com',
     'username' => 'admin',
     'password' => '********',
 ]);

@@ -4,8 +4,9 @@ namespace HiTechCloud\WAF;
 
 class WafClient
 {
-    const PRODUCTION_URL = 'https://vcwaf.hitechcloud.vn';
-    const SANDBOX_URL = 'https://vcwaf-sandbox.hitechcloud.vn';
+    /** Environment variable read when base_url is not given. There is no default host. */
+    const ENV_BASE_URL = 'HITECHCLOUD_WAF_URL';
+    const MISSING_BASE_URL = 'base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. Pass base_url or set HITECHCLOUD_WAF_URL.';
 
     private HttpClient $http;
 
@@ -37,8 +38,11 @@ class WafClient
 
     public function __construct(array $config = [])
     {
-        $baseUrl = $config['base_url']
-            ?? (($config['sandbox'] ?? false) ? self::SANDBOX_URL : self::PRODUCTION_URL);
+        $env = getenv(self::ENV_BASE_URL);
+        $baseUrl = trim((string) ($config['base_url'] ?? ($env === false ? '' : $env)));
+        if (preg_match('#^https?://[^/]+#i', $baseUrl) !== 1) {
+            throw new WafException(self::MISSING_BASE_URL);
+        }
         $this->http = new HttpClient(
             $baseUrl,
             $config['timeout'] ?? 30,

@@ -12,3 +12,15 @@ def test_main_client_is_loadable():
 def test_exception_hierarchy_is_loadable():
     """EN: WafError is the base exception. / VI: WafError là ngoại lệ gốc."""
     assert issubclass(WafError, Exception)
+
+
+def test_base_url_is_required(monkeypatch):
+    """EN: No default host. / VI: Không có host mặc định, phải truyền base_url."""
+    import pytest
+
+    monkeypatch.delenv("HITECHCLOUD_WAF_URL", raising=False)
+    with pytest.raises(WafError, match="base URL is required"):
+        WafClient()
+    assert WafClient(base_url="https://waf.example.com")
+    monkeypatch.setenv("HITECHCLOUD_WAF_URL", "https://waf.example.com")
+    assert WafClient()

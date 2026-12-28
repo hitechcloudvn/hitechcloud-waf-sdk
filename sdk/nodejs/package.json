@@ -1,6 +1,6 @@
 {
   "name": "@hitechcloudvn/waf-sdk",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Official TypeScript/Node.js SDK for the HiTechCloud WAF management API",
   "main": "dist/index.js",
   "module": "dist/index.js",

@@ -22,5 +22,5 @@ Khi vượt ngưỡng, API trả về HTTP `429` kèm header `Retry-After`. SDK 
 tính `retry_after`.
 
 ```python
-client = WafClient(username="admin", password="********", max_retries=5)
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********", max_retries=5)
 ```

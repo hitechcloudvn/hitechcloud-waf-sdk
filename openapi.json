@@ -16,12 +16,14 @@
   },
   "servers": [
     {
-      "url": "https://vcwaf.hitechcloud.vn",
-      "description": "Production"
-    },
-    {
-      "url": "https://vcwaf-sandbox.hitechcloud.vn",
-      "description": "Sandbox"
+      "url": "https://{host}",
+      "description": "Management host of your own WAF node (no public default). Not released for customers: customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn.",
+      "variables": {
+        "host": {
+          "default": "waf.example.com",
+          "description": "Host (and optional port) of your WAF node"
+        }
+      }
     }
   ],
   "security": [

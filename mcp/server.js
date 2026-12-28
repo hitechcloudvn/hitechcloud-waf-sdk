@@ -4,19 +4,30 @@
  * Model Context Protocol server exposing core WAF management actions.
  *
  * Env:
- *   WAF_BASE_URL   (default https://vcwaf.hitechcloud.vn)
+ *   WAF_BASE_URL   management host of your own WAF node, e.g. https://waf.example.com (required, no default;
+ *                  HITECHCLOUD_WAF_URL is accepted too). Not released for customers: customer WAF
+ *                  management goes through https://portal-waf.hitechcloud.vn and https://api.hitechcloud.vn
  *   WAF_TOKEN      JWT bearer token (obtain via the login flow)
  */
 const { Server } = require("@modelcontextprotocol/sdk/server/index.js");
 const { StdioServerTransport } = require("@modelcontextprotocol/sdk/server/stdio.js");
 
-const BASE_URL = (process.env.WAF_BASE_URL || "https://vcwaf.hitechcloud.vn").replace(/\/+$/, "") + "/api";
+const RAW_BASE_URL = (process.env.WAF_BASE_URL || process.env.HITECHCLOUD_WAF_URL || "").trim();
+if (!/^https?:\/\/[^/]+/i.test(RAW_BASE_URL)) {
+  console.error(
+    "WAF_BASE_URL is required: set it to the management host of your own WAF node (e.g. https://waf.example.com). " +
+      "This server is not released for customers; customer WAF management goes through https://portal-waf.hitechcloud.vn " +
+      "and the User API https://api.hitechcloud.vn."
+  );
+  process.exit(1);
+}
+const BASE_URL = RAW_BASE_URL.replace(/\/+$/, "") + "/api";
 const TOKEN = process.env.WAF_TOKEN;
 
 async function apiCall(method, path, body) {
   const headers = {
     "Content-Type": "application/json",
-    "User-Agent": "HiTechCloud-WAF-MCP/1.0.0",
+    "User-Agent": "HiTechCloud-WAF-MCP/2.0.0",
   };
   if (TOKEN) headers["Authorization"] = `Bearer ${TOKEN}`;
   const opts = { method, headers };
@@ -136,7 +147,7 @@ const HANDLERS = {
 
 async function main() {
   const server = new Server(
-    { name: "hitechcloud-waf", version: "1.0.0" },
+    { name: "hitechcloud-waf", version: "2.0.0" },
     { capabilities: { tools: {} } }
   );
 

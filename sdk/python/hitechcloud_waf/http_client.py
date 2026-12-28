@@ -12,7 +12,7 @@ from .exceptions import WafError, RateLimitError, ERROR_MAP
 class HTTPClient:
     """Low-level HTTP client. The API base path (/api) is appended here."""
 
-    def __init__(self, base_url="https://vcwaf.hitechcloud.vn", timeout=30, max_retries=3):
+    def __init__(self, base_url, timeout=30, max_retries=3):
         self.base_url = base_url.rstrip("/") + "/api"
         self.timeout = timeout
         self.max_retries = max_retries
@@ -20,7 +20,7 @@ class HTTPClient:
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "HiTechCloud-WAF-Python/1.0.0",
+            "User-Agent": "HiTechCloud-WAF-Python/2.0.0",
         })
 
     def set_token(self, token):

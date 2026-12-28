@@ -1,4 +1,5 @@
 import { HttpClient } from "./http-client";
+import { WafError } from "./errors";
 import { AuthResource } from "./resources/auth";
 import { UsersResource } from "./resources/users";
 import { AuthDefenseResource } from "./resources/auth_defense";
@@ -26,18 +27,25 @@ import { LicenseResource } from "./resources/license";
 import { McpResource } from "./resources/mcp";
 
 export interface WafClientOptions {
+  /**
+   * Management API host of your own WAF node, e.g. `https://waf.example.com` (`/api` is appended).
+   * Required: falls back to the `HITECHCLOUD_WAF_URL` environment variable; there is no default.
+   */
   baseUrl?: string;
   username?: string;
   password?: string;
   token?: string;
   tfaCode?: string;
-  sandbox?: boolean;
   timeout?: number;
   maxRetries?: number;
 }
 
-const PRODUCTION_URL = "https://vcwaf.hitechcloud.vn";
-const SANDBOX_URL = "https://vcwaf-sandbox.hitechcloud.vn";
+/** Environment variable read when `baseUrl` is not given. */
+export const ENV_BASE_URL = "HITECHCLOUD_WAF_URL";
+
+/** Message of the error thrown when no base URL is configured. */
+export const MISSING_BASE_URL =
+  "base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. Pass baseUrl or set " + ENV_BASE_URL + ".";
 
 function dig(obj: any, key: string): any {
   if (!obj || typeof obj !== "object") return undefined;
@@ -75,7 +83,9 @@ export class WafClient {
   readonly mcp: McpResource;
 
   constructor(options: WafClientOptions = {}) {
-    const baseUrl = options.baseUrl || (options.sandbox ? SANDBOX_URL : PRODUCTION_URL);
+    const envUrl = typeof process !== "undefined" ? process.env[ENV_BASE_URL] : undefined;
+    const baseUrl = (options.baseUrl || envUrl || "").trim();
+    if (!/^https?:\/\/[^/]+/i.test(baseUrl)) throw new WafError(MISSING_BASE_URL);
     this.http = new HttpClient(baseUrl, (options.timeout ?? 30) * 1000, options.maxRetries ?? 3);
 
     this.auth = new AuthResource(this.http);

@@ -1,16 +1,17 @@
 """
 HiTechCloud WAF SDK for Python
 
-Official SDK for the HiTechCloud WAF management API (https://vcwaf.hitechcloud.vn/api).
-227 endpoints across 25 resource groups.
+SDK for the management API of a self-hosted HiTechCloud WAF (SafeLine) node; not released for
+customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the
+User API https://api.hitechcloud.vn. 227 endpoints across 25 resource groups.
 
     from hitechcloud_waf import WafClient
 
-    client = WafClient(username="admin", password="********")
+    client = WafClient(base_url="https://waf.example.com", username="admin", password="********")
     sites = client.sites.list()
 """
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 __author__ = "HiTechCloud Vietnam"
 __email__ = "support@hitechcloud.vn"
 

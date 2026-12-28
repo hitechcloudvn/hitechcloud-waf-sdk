@@ -5,7 +5,7 @@
 ---
 
 HiTechCloud WAF is a web application firewall (WAF). This SDK wraps the entire administration
-API at `https://vcwaf.hitechcloud.vn/api` in an object-oriented way, grouped by resource.
+API at `https://waf.example.com/api` in an object-oriented way, grouped by resource.
 
 ## Installation
 
@@ -43,15 +43,13 @@ go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
 ```python
 from hitechcloud_waf import WafClient
 
-client = WafClient(username="admin", password="********")  # CSRF -> login -> JWT
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********")  # CSRF -> login -> JWT
 print(client.sites.list())
 ```
 
-Use the sandbox environment with `WafClient(sandbox=True, ...)` to target `https://vcwaf-sandbox.hitechcloud.vn`.
 
 ## Environments
 
 | Environment | Base URL |
 |------------|----------|
-| Production | `https://vcwaf.hitechcloud.vn/api` |
-| Sandbox | `https://vcwaf-sandbox.hitechcloud.vn/api` |
+| Your WAF node (required, no default) | `https://waf.example.com/api` |

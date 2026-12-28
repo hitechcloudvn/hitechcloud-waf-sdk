@@ -5,7 +5,7 @@
 ---
 
 HiTechCloud WAF là tường lửa ứng dụng web (WAF). SDK này bọc toàn bộ API quản trị
-tại `https://vcwaf.hitechcloud.vn/api` theo hướng đối tượng, nhóm theo tài nguyên.
+tại `https://waf.example.com/api` theo hướng đối tượng, nhóm theo tài nguyên.
 
 ## Cài đặt
 
@@ -43,15 +43,13 @@ go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go
 ```python
 from hitechcloud_waf import WafClient
 
-client = WafClient(username="admin", password="********")  # CSRF -> login -> JWT
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********")  # CSRF -> login -> JWT
 print(client.sites.list())
 ```
 
-Dùng môi trường thử nghiệm bằng `WafClient(sandbox=True, ...)` để trỏ tới `https://vcwaf-sandbox.hitechcloud.vn`.
 
 ## Môi trường
 
 | Môi trường | Base URL |
 |------------|----------|
-| Production | `https://vcwaf.hitechcloud.vn/api` |
-| Sandbox | `https://vcwaf-sandbox.hitechcloud.vn/api` |
+| Nút WAF của bạn (bắt buộc, không có mặc định) | `https://waf.example.com/api` |

@@ -1,5 +1,7 @@
 # HiTechCloud WAF MCP Server
 
+> **Not released for customers.** This SDK wraps the management API of a self-hosted HiTechCloud WAF (SafeLine) node; it is kept for internal and self-hosted use. HiTechCloud WAF customers manage their service through the portal <https://portal-waf.hitechcloud.vn> and the User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)). There is no default host: pass the base URL of your own node (or set `WAF_BASE_URL`); the client raises a clear error otherwise.
+
 > **English** | [Tiếng Việt](README.vi.md)
 
 ---
@@ -11,7 +13,7 @@ core HiTechCloud WAF management actions to AI agents.
 
 ```bash
 cd mcp && npm install
-export WAF_BASE_URL=https://vcwaf.hitechcloud.vn
+export WAF_BASE_URL=https://waf.example.com
 export WAF_TOKEN=YOUR_JWT
 npm start
 ```

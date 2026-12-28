@@ -8,7 +8,7 @@
 <dependency>
     <groupId>vn.hitechcloud</groupId>
     <artifactId>waf-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -16,9 +16,9 @@
 import vn.hitechcloud.waf.WafClient;
 import java.util.Map;
 
-WafClient client = new WafClient(null);   // then login:
+WafClient client = new WafClient(null, "https://waf.example.com", 30, 3);   // then login:
 client.login("admin", "********", null);  // CSRF -> login -> JWT
-// or: new WafClient("EXISTING_JWT");
+// or: new WafClient("EXISTING_JWT", "https://waf.example.com", 30, 3);
 
 Map<String, Object> sites = client.sites().list(null);
 Map<String, Object> site = client.sites().get("123", null);

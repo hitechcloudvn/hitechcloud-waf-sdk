@@ -7,7 +7,7 @@ Run: / Cách chạy:
 
 from hitechcloud_waf import WafClient, WafError
 
-client = WafClient(username="admin", password="********")  # CSRF -> login -> JWT / CSRF -> đăng nhập -> JWT
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********")  # CSRF -> login -> JWT / CSRF -> đăng nhập -> JWT
 
 try:
     # List sites / Liệt kê site
