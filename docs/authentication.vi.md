@@ -18,17 +18,17 @@ WAF dùng xác thực dựa trên JWT. Luồng chuẩn gồm ba bước (SDK t�
 Sau khi có token, mọi lời gọi gửi header `Authorization: Bearer <jwt>`.
 
 ```python
-client = WafClient(username="admin", password="********", tfa_code="123456")
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********", tfa_code="123456")
 # hoặc dùng token có sẵn:
-client = WafClient(token="EXISTING_JWT")
+client = WafClient(base_url="https://waf.example.com", token="EXISTING_JWT")
 ```
 
 ```bash
-curl "https://vcwaf.hitechcloud.vn/api/open/auth/csrf"
-curl -X POST "https://vcwaf.hitechcloud.vn/api/open/auth/login" \
+curl "https://waf.example.com/api/open/auth/csrf"
+curl -X POST "https://waf.example.com/api/open/auth/login" \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"********","csrf_token":"..."}'
-curl "https://vcwaf.hitechcloud.vn/api/open/site" -H "Authorization: Bearer YOUR_TOKEN"
+curl "https://waf.example.com/api/open/site" -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
 > Token API có toàn quyền quản trị WAF. Lưu an toàn, luân chuyển định kỳ, thu hồi

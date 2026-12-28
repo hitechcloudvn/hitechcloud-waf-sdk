@@ -17,7 +17,7 @@ import (
 )
 
 func main() {
-	client, err := waf.NewClient(waf.WithCredentials("admin", "********"))
+	client, err := waf.NewClient(waf.WithBaseURL("https://waf.example.com"), waf.WithCredentials("admin", "********"))
 	if err != nil {
 		panic(err)
 	}
@@ -29,4 +29,3 @@ func main() {
 }
 ```
 
-Use `waf.WithSandbox()` to target `https://vcwaf-sandbox.hitechcloud.vn`.

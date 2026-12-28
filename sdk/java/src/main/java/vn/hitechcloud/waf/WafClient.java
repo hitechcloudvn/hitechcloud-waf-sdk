@@ -6,9 +6,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class WafClient {
-    public static final String PRODUCTION_URL = "https://vcwaf.hitechcloud.vn";
-    public static final String SANDBOX_URL = "https://vcwaf-sandbox.hitechcloud.vn";
-    public static final String VERSION = "1.0.0";
+    /** Environment variable read by {@link #WafClient(String)}; there is no default host. */
+    public static final String ENV_BASE_URL = "HITECHCLOUD_WAF_URL";
+    static final String MISSING_BASE_URL = "base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. Pass baseUrl or set HITECHCLOUD_WAF_URL.";
+    public static final String VERSION = "2.0.0";
 
     private final HttpClient httpClient;
     private final Auth auth;
@@ -37,12 +38,18 @@ public class WafClient {
     private final License license;
     private final Mcp mcp;
 
+    /** Uses the host from {@value #ENV_BASE_URL}. */
     public WafClient(String token) {
-        this(token, PRODUCTION_URL, 30, 3);
+        this(token, java.lang.System.getenv(ENV_BASE_URL), 30, 3);
     }
 
+    /** @param baseUrl management host of your WAF node, e.g. https://waf.example.com (required). */
     public WafClient(String token, String baseUrl, int timeout, int maxRetries) {
-        this.httpClient = new HttpClient(baseUrl, timeout, maxRetries);
+        String base = baseUrl == null ? "" : baseUrl.trim();
+        if (!base.matches("(?i)^https?://[^/]+.*")) {
+            throw new IllegalArgumentException(MISSING_BASE_URL);
+        }
+        this.httpClient = new HttpClient(base, timeout, maxRetries);
         if (token != null) {
             this.httpClient.setToken(token);
         }

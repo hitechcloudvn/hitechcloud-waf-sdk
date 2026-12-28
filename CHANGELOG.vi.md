@@ -8,6 +8,17 @@ Mọi thay đổi đáng chú ý của HiTechCloud WAF SDK đều được ghi l
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 và dự án tuân theo [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-29
+
+### Thay đổi (không tương thích ngược)
+- Bỏ host mặc định. `https://vcwaf.hitechcloud.vn` và `https://vcwaf-sandbox.hitechcloud.vn` chính là nút WAF (SafeLine), cert tự ký, không có API cho khách; SDK không được trỏ vào đó mặc định. Mọi client nay bắt buộc base URL (tuỳ chọn hoặc biến môi trường `HITECHCLOUD_WAF_URL`) và báo lỗi rõ khi thiếu: Node.js `WafError`, Python `WafError`, PHP `WafException`, Go `ErrMissingBaseURL`, Java `IllegalArgumentException`.
+- Bỏ tuỳ chọn `sandbox` (Node.js, Python, PHP), `WithSandbox`/`ProductionURL`/`SandboxURL` (Go) và `PRODUCTION_URL`/`SANDBOX_URL` (Java, PHP, Python).
+- MCP server: bắt buộc `WAF_BASE_URL` (hoặc `HITECHCLOUD_WAF_URL`), thiếu thì thoát kèm giải thích.
+- `openapi.json`: server thành mẫu `https://{host}`; README, docs, ví dụ dùng `https://waf.example.com` làm chỗ giữ.
+
+### Tài liệu
+- Ghi rõ chưa phát hành cho khách: khách quản lý WAF qua <https://portal-waf.hitechcloud.vn> và User API <https://api.hitechcloud.vn>.
+
 ## [1.0.1] - 2026-11-16
 
 ### Đã sửa

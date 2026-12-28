@@ -20,7 +20,7 @@ class HttpClient
             'http_errors' => false,
             'headers' => [
                 'Content-Type' => 'application/json',
-                'User-Agent' => 'HiTechCloud-WAF-PHP/1.0.0',
+                'User-Agent' => 'HiTechCloud-WAF-PHP/2.0.0',
             ],
         ]);
     }

@@ -1,5 +1,9 @@
 """HiTechCloud WAF SDK - main client."""
 
+import os
+import re
+
+from .exceptions import WafError
 from .http_client import HTTPClient
 from .resources.auth import AuthResource
 from .resources.users import UsersResource
@@ -28,23 +32,30 @@ from .resources.license import LicenseResource
 from .resources.mcp import McpResource
 
 
+MISSING_BASE_URL = (
+    "base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. "
+    "Pass base_url or set HITECHCLOUD_WAF_URL."
+)
+
+
 class WafClient:
     """HiTechCloud WAF management client.
 
     Auth flow: GET /open/auth/csrf -> POST /open/auth/login (-> jwt) -> Bearer.
 
-        client = WafClient(username="admin", password="********")
-        client = WafClient(token="EXISTING_JWT")
-        client = WafClient(sandbox=True, username="admin", password="********")
+        client = WafClient(base_url="https://waf.example.com", username="admin", password="********")
+        client = WafClient(base_url="https://waf.example.com", token="EXISTING_JWT")
+
+    base_url is required (or the HITECHCLOUD_WAF_URL environment variable): there is no default host.
     """
 
-    PRODUCTION_URL = "https://vcwaf.hitechcloud.vn"
-    SANDBOX_URL = "https://vcwaf-sandbox.hitechcloud.vn"
+    ENV_BASE_URL = "HITECHCLOUD_WAF_URL"
 
     def __init__(self, base_url=None, username=None, password=None, token=None,
-                 tfa_code=None, sandbox=False, timeout=30, max_retries=3):
-        if base_url is None:
-            base_url = self.SANDBOX_URL if sandbox else self.PRODUCTION_URL
+                 tfa_code=None, timeout=30, max_retries=3):
+        base_url = (base_url or os.environ.get(self.ENV_BASE_URL) or "").strip()
+        if not re.match(r"^https?://[^/]+", base_url, re.I):
+            raise WafError(MISSING_BASE_URL)
         self._http = HTTPClient(base_url=base_url, timeout=timeout, max_retries=max_retries)
 
         self.auth = AuthResource(self._http)

@@ -24,7 +24,7 @@ export class HttpClient {
       timeout,
       headers: {
         "Content-Type": "application/json",
-        "User-Agent": "HiTechCloud-WAF-NodeJS/1.0.0",
+        "User-Agent": "HiTechCloud-WAF-NodeJS/2.0.0",
       },
     });
   }

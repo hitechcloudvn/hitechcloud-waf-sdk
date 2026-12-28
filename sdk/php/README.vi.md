@@ -12,6 +12,7 @@ composer require hitechcloudvn/waf-sdk
 use HiTechCloud\WAF\WafClient;
 
 $client = new WafClient([
+    'base_url' => 'https://waf.example.com',
     'username' => 'admin',
     'password' => '********',
 ]);
@@ -22,4 +23,3 @@ $client->policies->create(['name' => 'block-sqli']);
 $client->statistics->qps();
 ```
 
-Namespace: `HiTechCloud\WAF`. Truyền `['sandbox' => true]` để dùng `https://vcwaf-sandbox.hitechcloud.vn`.

@@ -18,17 +18,17 @@ in `client.login(...)`):
 Once you have a token, every call sends the `Authorization: Bearer <jwt>` header.
 
 ```python
-client = WafClient(username="admin", password="********", tfa_code="123456")
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********", tfa_code="123456")
 # or use an existing token:
-client = WafClient(token="EXISTING_JWT")
+client = WafClient(base_url="https://waf.example.com", token="EXISTING_JWT")
 ```
 
 ```bash
-curl "https://vcwaf.hitechcloud.vn/api/open/auth/csrf"
-curl -X POST "https://vcwaf.hitechcloud.vn/api/open/auth/login" \
+curl "https://waf.example.com/api/open/auth/csrf"
+curl -X POST "https://waf.example.com/api/open/auth/login" \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"********","csrf_token":"..."}'
-curl "https://vcwaf.hitechcloud.vn/api/open/site" -H "Authorization: Bearer YOUR_TOKEN"
+curl "https://waf.example.com/api/open/site" -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
 > API tokens carry full WAF administration privileges. Store them safely, rotate them

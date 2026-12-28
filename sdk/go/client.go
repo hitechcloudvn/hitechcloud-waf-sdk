@@ -1,13 +1,21 @@
 package waf
 
-import "time"
-
-// Environment URLs and SDK version.
-const (
-	ProductionURL = "https://vcwaf.hitechcloud.vn"
-	SandboxURL    = "https://vcwaf-sandbox.hitechcloud.vn"
-	Version       = "1.0.0"
+import (
+	"errors"
+	"net/url"
+	"os"
+	"strings"
+	"time"
 )
+
+// EnvBaseURL is read when WithBaseURL is not given; there is no default host.
+const (
+	EnvBaseURL = "HITECHCLOUD_WAF_URL"
+	Version    = "2.0.0"
+)
+
+// ErrMissingBaseURL is returned by NewClient when no base URL is configured.
+var ErrMissingBaseURL = errors.New("base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. Use WithBaseURL or set HITECHCLOUD_WAF_URL")
 
 // Client is the main WAF management client.
 type Client struct {
@@ -63,11 +71,8 @@ func WithCredentials(username, password string) Option {
 // WithTFACode sets the two-factor OTP code.
 func WithTFACode(code string) Option { return func(c *config) { c.tfaCode = code } }
 
-// WithBaseURL sets a custom base URL.
+// WithBaseURL sets the management host of your WAF node, e.g. https://waf.example.com (/api is appended). Required.
 func WithBaseURL(u string) Option { return func(c *config) { c.baseURL = u } }
-
-// WithSandbox uses the sandbox environment.
-func WithSandbox() Option { return func(c *config) { c.baseURL = SandboxURL } }
 
 // WithTimeout sets the request timeout.
 func WithTimeout(t time.Duration) Option { return func(c *config) { c.timeout = t } }
@@ -77,9 +82,13 @@ func WithMaxRetries(n int) Option { return func(c *config) { c.maxRetries = n } 
 
 // NewClient creates a new WAF client.
 func NewClient(opts ...Option) (*Client, error) {
-	cfg := &config{baseURL: ProductionURL, timeout: 30 * time.Second, maxRetries: 3}
+	cfg := &config{baseURL: os.Getenv(EnvBaseURL), timeout: 30 * time.Second, maxRetries: 3}
 	for _, opt := range opts {
 		opt(cfg)
+	}
+	cfg.baseURL = strings.TrimSpace(cfg.baseURL)
+	if u, err := url.Parse(cfg.baseURL); cfg.baseURL == "" || err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+		return nil, ErrMissingBaseURL
 	}
 
 	hc := &Client{}

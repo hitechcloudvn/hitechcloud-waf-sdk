@@ -1,5 +1,7 @@
 # HiTechCloud WAF SDK
 
+> **Chưa phát hành cho khách.** SDK này bọc API quản trị của một nút HiTechCloud WAF (SafeLine) tự vận hành, chỉ dùng nội bộ/tự host. Khách hàng HiTechCloud WAF quản lý dịch vụ qua cổng <https://portal-waf.hitechcloud.vn> và User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)). Không có host mặc định: hãy truyền base URL của nút WAF của bạn (hoặc đặt `HITECHCLOUD_WAF_URL`), nếu thiếu client báo lỗi rõ ràng.
+
 > [English](README.md) | **Tiếng Việt**
 
 ---
@@ -7,14 +9,14 @@
 [![CI](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Bộ SDK đa ngôn ngữ chính thức cho API quản trị **HiTechCloud WAF** (tường lửa ứng dụng web) — 227 endpoint, 25 nhóm tài nguyên.
+> Bộ SDK đa ngôn ngữ cho API quản trị của một nút **HiTechCloud WAF** (SafeLine) tự vận hành (tường lửa ứng dụng web) — 227 endpoint, 25 nhóm tài nguyên.
 
 HiTechCloud WAF bảo vệ website khỏi SQLi, XSS, dò quét, DDoS lớp 7 và bot độc hại
 qua mô hình reverse proxy. Toàn bộ năng lực quản trị (site, policy, Skynet AI,
 chống giả mạo, ACL/rate-limit, challenge, waiting-room, JA4, chống bot, SSL, sự kiện
 tấn công, thống kê, báo cáo, cảnh báo, license...) đều mở ra qua REST API.
 
-- Host: `https://vcwaf.hitechcloud.vn` · Base: `/api` · Sandbox: `https://vcwaf-sandbox.hitechcloud.vn`
+- Host: nút WAF của bạn, bắt buộc (ví dụ `https://waf.example.com`) · Base: `/api`
 - Tài liệu: https://developers.hitechcloud.vn
 
 ## Ngôn ngữ hỗ trợ
@@ -38,7 +40,7 @@ Hàm `client.login(username, password)` của mỗi SDK tự động hoá toàn 
 ### Node.js / TypeScript
 ```ts
 import { WafClient } from "@hitechcloudvn/waf-sdk";
-const client = new WafClient({ username: "admin", password: "********" });
+const client = new WafClient({ baseUrl: "https://waf.example.com", username: "admin", password: "********" });
 await client.login("admin", "********");
 console.log(await client.sites.list());
 ```
@@ -46,26 +48,26 @@ console.log(await client.sites.list());
 ### Python
 ```python
 from hitechcloud_waf import WafClient
-client = WafClient(username="admin", password="********")
+client = WafClient(base_url="https://waf.example.com", username="admin", password="********")
 print(client.sites.list())
 ```
 
 ### PHP
 ```php
 use HiTechCloud\WAF\WafClient;
-$client = new WafClient(['username' => 'admin', 'password' => '********']);
+$client = new WafClient(['base_url' => 'https://waf.example.com', 'username' => 'admin', 'password' => '********']);
 print_r($client->sites->list());
 ```
 
 ### Go
 ```go
-client, _ := waf.NewClient(waf.WithCredentials("admin", "********"))
+client, _ := waf.NewClient(waf.WithBaseURL("https://waf.example.com"), waf.WithCredentials("admin", "********"))
 sites, _ := client.Sites.List(nil)
 ```
 
 ### Java
 ```java
-WafClient client = new WafClient(null);
+WafClient client = new WafClient(null, "https://waf.example.com", 30, 3);
 client.login("admin", "********", null);
 client.sites().list(null);
 ```

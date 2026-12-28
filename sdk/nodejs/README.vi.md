@@ -11,7 +11,7 @@ npm install @hitechcloudvn/waf-sdk
 ```ts
 import { WafClient } from "@hitechcloudvn/waf-sdk";
 
-const client = new WafClient({ username: "admin", password: "********" });
+const client = new WafClient({ baseUrl: "https://waf.example.com", username: "admin", password: "********" });
 await client.login("admin", "********"); // CSRF -> login -> JWT
 
 const sites = await client.sites.list();
@@ -20,4 +20,3 @@ await client.policies.create({ name: "block-sqli" });
 await client.statistics.qps();
 ```
 
-Truyền `{ sandbox: true }` để trỏ tới `https://vcwaf-sandbox.hitechcloud.vn`.

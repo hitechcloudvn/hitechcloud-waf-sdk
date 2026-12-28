@@ -1,5 +1,7 @@
 # HiTechCloud WAF MCP Server
 
+> **Chưa phát hành cho khách.** SDK này bọc API quản trị của một nút HiTechCloud WAF (SafeLine) tự vận hành, chỉ dùng nội bộ/tự host. Khách hàng HiTechCloud WAF quản lý dịch vụ qua cổng <https://portal-waf.hitechcloud.vn> và User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)). Không có host mặc định: hãy truyền base URL của nút WAF của bạn (hoặc đặt `WAF_BASE_URL`), nếu thiếu client báo lỗi rõ ràng.
+
 > [English](README.md) | **Tiếng Việt**
 
 ---
@@ -11,7 +13,7 @@ các thao tác quản trị cốt lõi của HiTechCloud WAF cho AI agent.
 
 ```bash
 cd mcp && npm install
-export WAF_BASE_URL=https://vcwaf.hitechcloud.vn
+export WAF_BASE_URL=https://waf.example.com
 export WAF_TOKEN=YOUR_JWT
 npm start
 ```
