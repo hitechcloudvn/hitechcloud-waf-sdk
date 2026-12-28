@@ -9,7 +9,7 @@ public class WafClient {
     /** Environment variable read by {@link #WafClient(String)}; there is no default host. */
     public static final String ENV_BASE_URL = "HITECHCLOUD_WAF_URL";
     static final String MISSING_BASE_URL = "base URL is required: this SDK targets a self-hosted HiTechCloud WAF (SafeLine) management API and is not released for customers. Customer WAF management goes through https://portal-waf.hitechcloud.vn and the User API https://api.hitechcloud.vn. Pass baseUrl or set HITECHCLOUD_WAF_URL.";
-    public static final String VERSION = "2.0.0";
+    public static final String VERSION = "2.0.1";
 
     private final HttpClient httpClient;
     private final Auth auth;

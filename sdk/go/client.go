@@ -11,7 +11,7 @@ import (
 // EnvBaseURL is read when WithBaseURL is not given; there is no default host.
 const (
 	EnvBaseURL = "HITECHCLOUD_WAF_URL"
-	Version    = "2.0.0"
+	Version    = "2.0.1"
 )
 
 // ErrMissingBaseURL is returned by NewClient when no base URL is configured.

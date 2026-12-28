@@ -1,6 +1,6 @@
 {
   "name": "@hitechcloudvn/waf-mcp-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "MCP server for the HiTechCloud WAF management API",
   "main": "server.js",
   "bin": {

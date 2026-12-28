@@ -20,7 +20,7 @@ class HTTPClient:
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "HiTechCloud-WAF-Python/2.0.0",
+            "User-Agent": "HiTechCloud-WAF-Python/2.0.1",
         })
 
     def set_token(self, token):

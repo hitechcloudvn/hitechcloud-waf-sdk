@@ -8,6 +8,12 @@ Mọi thay đổi đáng chú ý của HiTechCloud WAF SDK đều được ghi l
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 và dự án tuân theo [Semantic Versioning](https://semver.org/).
 
+## [2.0.1] - 2026-12-29
+
+### Sửa lỗi
+- Đường dẫn module Go nay là `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2` (Go bắt buộc hậu tố `/v2` cho phiên bản chính 2; `sdk/go/v2.0.0` không tải được từ proxy.golang.org).
+- Mọi gói lên 2.0.1.
+
 ## [2.0.0] - 2026-12-29
 
 ### Thay đổi (không tương thích ngược)
