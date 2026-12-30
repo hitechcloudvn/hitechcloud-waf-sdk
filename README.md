@@ -1,39 +1,45 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud WAF SDK: Management API client for a self-hosted HiTechCloud WAF node; not released for customers"></p>
+
 # HiTechCloud WAF SDK
 
-> **Not released for customers.** This SDK wraps the management API of a self-hosted HiTechCloud WAF (SafeLine) node; it is kept for internal and self-hosted use. HiTechCloud WAF customers manage their service through the portal <https://portal-waf.hitechcloud.vn> and the User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)). There is no default host: pass the base URL of your own node (or set `HITECHCLOUD_WAF_URL`); the client raises a clear error otherwise.
+**English** · [Tiếng Việt](README.vi.md)
 
-> **English** | [Tiếng Việt](README.vi.md)
+This SDK wraps the management API of a self-hosted HiTechCloud WAF (SafeLine) node in Node.js, Python, PHP, Go and Java. **It is not released for customers**: it is kept for internal and self-hosted use. Customers of the HiTechCloud WAF service use the [portal](https://portal-waf.hitechcloud.vn) and the User API through [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk). There is no default host; you pass the address of your own node.
 
----
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-waf-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-waf-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the 25 groups cover: Sites; Protection rules; Bots and challenges; Attack events; Statistics and reports; Accounts and tokens"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="CSRF token → Login → Second factor → Work"></p>
+
+## Who this is for
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Multi-language SDK suite for the management API of a self-hosted **HiTechCloud WAF** (SafeLine) node (web application firewall) — 227 endpoints, 25 resource groups.
+> **Not released for customers.** The SDK is kept for internal and self-hosted use. HiTechCloud WAF customers manage their service through the portal <https://portal-waf.hitechcloud.vn> and the User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)).
 
-HiTechCloud WAF protects websites from SQLi, XSS, scanning, layer-7 DDoS and malicious bots
-through a reverse-proxy model. The entire administration surface (sites, policies, Skynet AI,
-anti-tamper, ACL/rate-limit, challenges, waiting room, JA4, anti-bot, SSL, attack events,
-statistics, reports, alarms, licensing and more) is exposed through a REST API.
+The API is the one of your own WAF node: 227 endpoints in 25 groups under `/api`. Pass the base URL in the constructor or set `HITECHCLOUD_WAF_URL`; without it the client raises an error.
 
-- Host: your own WAF node, required (e.g. `https://waf.example.com`) · Base: `/api`
-- Documentation: https://developers.hitechcloud.vn
+## Install
 
-## Supported languages
+The packages are not on npm, PyPI, Packagist or Maven Central yet, so the short commands you may find in older pages do not work. Install from this repository:
 
-| Language | Package | Status |
-|----------|---------|------------|
-| Node.js / TypeScript | `@hitechcloudvn/waf-sdk` (npm) | ✅ |
-| Python | `hitechcloud-waf` (PyPI) | ✅ |
-| PHP | `hitechcloudvn/waf-sdk` (Composer) | ✅ |
-| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2` | ✅ |
-| Java | `vn.hitechcloud:waf-sdk` (Maven) | ✅ |
+| Language | How |
+|---|---|
+| Python 3.8+ | `pip install "hitechcloud-waf @ git+https://github.com/hitechcloudvn/hitechcloud-waf-sdk@v2.0.1#subdirectory=sdk/python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2@v2.0.1` |
+| Node.js 16+ | clone, then `cd sdk/nodejs && npm install && npm run build`, and `npm install /path/to/sdk/nodejs` in your project (`@hitechcloudvn/waf-sdk`) |
+| PHP 8.0+ | `composer config repositories.hitechcloud path /path/to/sdk/php && composer require "hitechcloudvn/waf-sdk:*@dev"` |
+| Java 11+ | `mvn install` in `sdk/java`, then use `vn.hitechcloud:waf-sdk:2.0.1` |
 
-## Authentication flow
+## Authentication
 
 `GET /api/open/auth/csrf` → `POST /api/open/auth/login` (returns `jwt`) → (optional) `POST /api/open/auth/tfa` → send `Authorization: Bearer <jwt>`.
 
-Each SDK's `client.login(username, password)` helper automates this whole flow.
+Each SDK's `client.login(username, password)` helper runs these steps.
 
 ## Quick start
 
@@ -105,18 +111,45 @@ client.sites().list(null);
 ## Repository layout
 
 ```
-sdk/        # 5 SDKs: nodejs (TS), python, php, go, java
-docs/       # Vietnamese documentation
-examples/   # Examples for each language
-mcp/        # MCP server (Node) for AI agents
-openapi.json
+sdk/          five SDKs: nodejs (TypeScript), python, php, go, java
+docs/         guides in English and Vietnamese
+examples/     one example per language
+mcp/          MCP server (Node.js)
+openapi.json  specification of the 227 endpoints
 ```
 
-## License
+## Documentation
 
-MIT — see [LICENSE](LICENSE).
+- [Getting started](docs/getting-started.md)
+- [Authentication](docs/authentication.md)
+- [API reference](docs/api-reference.md)
+- [Error handling](docs/error-handling.md)
+- [Pagination and rate limits](docs/rate-limiting.md)
+- [OpenAPI specification](openapi.json)
+
+## MCP server
+
+[`mcp/`](mcp/README.md) holds a Node.js server that gives an AI assistant a small set of tools for this API. It runs on your machine with your own credentials.
+
+## Development
+
+```bash
+(cd sdk/python && pip install -e ".[dev]" && pytest -q)
+(cd sdk/nodejs && npm install && npm run build)
+(cd sdk/go && go vet ./... && go test ./...)
+```
+
+CI also validates `openapi.json` and checks the PHP and Java SDKs.
 
 ## Support
 
 - Email: support@hitechcloud.vn
 - Issues: https://github.com/hitechcloudvn/hitechcloud-waf-sdk/issues
+
+## License
+
+MIT, see [LICENSE](LICENSE). © HiTechCloud Vietnam
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

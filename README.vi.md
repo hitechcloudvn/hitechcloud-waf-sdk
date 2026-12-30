@@ -1,39 +1,45 @@
-# HiTechCloud WAF SDK
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud WAF: Client cho API quản trị của nút HiTechCloud WAF tự vận hành; chưa phát hành cho khách"></p>
 
-> **Chưa phát hành cho khách.** SDK này bọc API quản trị của một nút HiTechCloud WAF (SafeLine) tự vận hành, chỉ dùng nội bộ/tự host. Khách hàng HiTechCloud WAF quản lý dịch vụ qua cổng <https://portal-waf.hitechcloud.vn> và User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)). Không có host mặc định: hãy truyền base URL của nút WAF của bạn (hoặc đặt `HITECHCLOUD_WAF_URL`), nếu thiếu client báo lỗi rõ ràng.
+# SDK HiTechCloud WAF
 
-> [English](README.md) | **Tiếng Việt**
+[English](README.md) · **Tiếng Việt**
 
----
+SDK này bọc API quản trị của một nút HiTechCloud WAF (SafeLine) tự vận hành, cho Node.js, Python, PHP, Go và Java. **SDK chưa phát hành cho khách hàng**: chỉ giữ để dùng nội bộ và tự host. Khách hàng của dịch vụ HiTechCloud WAF dùng [cổng quản trị](https://portal-waf.hitechcloud.vn) và User API qua [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk). SDK không có host mặc định; bạn truyền địa chỉ nút của mình.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-waf-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-waf-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="25 nhóm endpoint gồm những gì: Site; Luật bảo vệ; Bot và thử thách; Sự kiện tấn công; Thống kê và báo cáo; Tài khoản và token"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Token CSRF → Đăng nhập → Lớp thứ hai → Làm việc"></p>
+
+## Dành cho ai
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-waf-sdk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Bộ SDK đa ngôn ngữ cho API quản trị của một nút **HiTechCloud WAF** (SafeLine) tự vận hành (tường lửa ứng dụng web) — 227 endpoint, 25 nhóm tài nguyên.
+> **Chưa phát hành cho khách hàng.** SDK chỉ dùng nội bộ và tự host. Khách hàng HiTechCloud WAF quản lý dịch vụ qua cổng <https://portal-waf.hitechcloud.vn> và User API <https://api.hitechcloud.vn> (SDK: [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk)).
 
-HiTechCloud WAF bảo vệ website khỏi SQLi, XSS, dò quét, DDoS lớp 7 và bot độc hại
-qua mô hình reverse proxy. Toàn bộ năng lực quản trị (site, policy, Skynet AI,
-chống giả mạo, ACL/rate-limit, challenge, waiting-room, JA4, chống bot, SSL, sự kiện
-tấn công, thống kê, báo cáo, cảnh báo, license...) đều mở ra qua REST API.
+API ở đây là API của chính nút WAF bạn vận hành: 227 endpoint trong 25 nhóm, dưới tiền tố `/api`. Truyền base URL khi tạo client hoặc đặt `HITECHCLOUD_WAF_URL`; thiếu giá trị này client sẽ báo lỗi.
 
-- Host: nút WAF của bạn, bắt buộc (ví dụ `https://waf.example.com`) · Base: `/api`
-- Tài liệu: https://developers.hitechcloud.vn
+## Cài đặt
 
-## Ngôn ngữ hỗ trợ
+Các gói chưa có trên npm, PyPI, Packagist hay Maven Central nên các lệnh cài ngắn trong tài liệu cũ chưa chạy được. Hãy cài từ kho mã này:
 
-| Ngôn ngữ | Package | Trạng thái |
-|----------|---------|------------|
-| Node.js / TypeScript | `@hitechcloudvn/waf-sdk` (npm) | ✅ |
-| Python | `hitechcloud-waf` (PyPI) | ✅ |
-| PHP | `hitechcloudvn/waf-sdk` (Composer) | ✅ |
-| Go | `github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2` | ✅ |
-| Java | `vn.hitechcloud:waf-sdk` (Maven) | ✅ |
+| Ngôn ngữ | Cách cài |
+|---|---|
+| Python 3.8+ | `pip install "hitechcloud-waf @ git+https://github.com/hitechcloudvn/hitechcloud-waf-sdk@v2.0.1#subdirectory=sdk/python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-waf-sdk/sdk/go/v2@v2.0.1` |
+| Node.js 16+ | clone kho mã, chạy `cd sdk/nodejs && npm install && npm run build`, rồi `npm install /đường/dẫn/sdk/nodejs` trong dự án của bạn (`@hitechcloudvn/waf-sdk`) |
+| PHP 8.0+ | `composer config repositories.hitechcloud path /path/to/sdk/php && composer require "hitechcloudvn/waf-sdk:*@dev"` |
+| Java 11+ | `mvn install` trong `sdk/java`, rồi dùng `vn.hitechcloud:waf-sdk:2.0.1` |
 
-## Luồng xác thực
+## Xác thực
 
 `GET /api/open/auth/csrf` → `POST /api/open/auth/login` (nhận `jwt`) → (tuỳ chọn) `POST /api/open/auth/tfa` → gửi `Authorization: Bearer <jwt>`.
 
-Hàm `client.login(username, password)` của mỗi SDK tự động hoá toàn bộ luồng này.
+Hàm `client.login(username, password)` của mỗi SDK làm hết các bước này.
 
 ## Bắt đầu nhanh
 
@@ -75,48 +81,75 @@ client.sites().list(null);
 ## Nhóm tài nguyên
 
 | Nhóm | Số endpoint | Mô tả |
-|------|-------------|-------|
-| Authentication & Token | 7 | CSRF, login, TFA, logout and API token lifecycle |
-| Users & Account | 7 | Manage administrative users, TOTP and the current manager profile |
-| Dynamic Authentication Defense | 25 | Authentication-defense sources, protected users, reviews and records |
-| Sites (Web Services) | 41 | Protected sites, groups, proxy/origin config, logs and forwarding rules |
-| Policies & Rules | 9 | Custom protection policies and rule ordering |
-| Skynet AI Rules | 4 | AI-driven Skynet detection rules and switches |
-| Anti-Tamper | 8 | Content anti-tamper protection per site and resource |
-| ACL & Rate-Limit | 7 | Access-control / rate-limit rules and block relief |
-| Challenge & Semantics | 7 | Human-verification challenge, semantic analysis and chaos protection |
-| Waiting Room | 3 | Virtual waiting-room queue for traffic peaks |
-| JA4 Fingerprint | 2 | JA4/JA4+ TLS client-fingerprint rules |
-| Global Mode & Proxy | 6 | Global protection mode, outbound proxy and log cleanup |
-| Cloud Policies | 2 | Shared cloud threat-intelligence policies |
-| SSL Certificates | 4 | TLS/SSL certificate management |
-| Attacks & Events | 7 | Attack events, matched rules, raw records and export |
-| Security Posture | 4 | Realtime posture, per-site scoring, statistics and trends |
-| Statistics | 11 | Advanced access/attack analytics and QPS |
-| Reports | 4 | Scheduled / on-demand security reports |
-| Alarms | 3 | Alert / notification configuration |
-| Portal & Branding | 13 | Self-service portal, block pages, branding and accounts |
-| Anti-Bot & Intelligence | 19 | Threat intelligence, IP groups, crawlers and behaviour/fingerprint sharing |
-| Settings | 10 | Login methods, syslog, detector, downgrade and audit log |
-| System | 15 | System info, edition, protocols, network proxy and helpers |
-| License & Authorization | 7 | Authorization records and license status / lifecycle |
-| MCP | 2 | Model Context Protocol bridge endpoints |
+|---|---:|---|
+| Xác thực và token | 7 | CSRF, đăng nhập, hai lớp, đăng xuất và vòng đời API token |
+| Người dùng và tài khoản | 7 | Người dùng quản trị, TOTP và hồ sơ của người đang đăng nhập |
+| Bảo vệ xác thực động | 25 | Nguồn, người dùng được bảo vệ, duyệt và bản ghi |
+| Site (dịch vụ web) | 41 | Site được bảo vệ, nhóm, cấu hình proxy và máy chủ gốc, log, luật chuyển tiếp |
+| Policy và luật | 9 | Policy tự đặt và thứ tự luật |
+| Luật Skynet AI | 4 | Luật phát hiện bằng AI và công tắc bật tắt |
+| Chống sửa đổi nội dung | 8 | Bảo vệ nội dung theo site và tài nguyên |
+| ACL và giới hạn tần suất | 7 | Luật truy cập, giới hạn tần suất và gỡ chặn |
+| Thử thách và ngữ nghĩa | 7 | Kiểm tra người thật, phân tích ngữ nghĩa, bảo vệ bằng xáo trộn |
+| Phòng chờ | 3 | Hàng đợi khi lượng truy cập tăng cao |
+| Vân tay JA4 | 2 | Luật theo vân tay TLS JA4/JA4+ |
+| Chế độ chung và proxy | 6 | Chế độ bảo vệ chung, proxy đi ra và dọn log |
+| Policy đám mây | 2 | Policy dùng chung từ nguồn tình báo |
+| Chứng chỉ SSL | 4 | Quản lý chứng chỉ TLS/SSL |
+| Tấn công và sự kiện | 7 | Sự kiện tấn công, luật khớp, bản ghi thô và xuất tệp |
+| Tình trạng an ninh | 4 | Tình trạng hiện tại, điểm từng site, thống kê và xu hướng |
+| Thống kê | 11 | Phân tích truy cập, tấn công và QPS |
+| Báo cáo | 4 | Báo cáo định kỳ hoặc theo yêu cầu |
+| Cảnh báo | 3 | Cấu hình cảnh báo và thông báo |
+| Cổng và nhận diện | 13 | Cổng tự phục vụ, trang chặn, nhận diện và tài khoản |
+| Chống bot và tình báo | 19 | Nguồn tình báo, nhóm IP, crawler, chia sẻ hành vi và vân tay |
+| Cài đặt | 10 | Cách đăng nhập, syslog, bộ phát hiện, hạ cấp và nhật ký kiểm toán |
+| Hệ thống | 15 | Thông tin hệ thống, phiên bản, giao thức, proxy mạng và công cụ phụ |
+| Giấy phép và uỷ quyền | 7 | Bản ghi uỷ quyền, trạng thái và vòng đời giấy phép |
+| MCP | 2 | Endpoint cầu nối Model Context Protocol |
 
-## Cấu trúc kho
+## Cấu trúc kho mã
 
 ```
-sdk/        # 5 SDK: nodejs (TS), python, php, go, java
-docs/       # Tài liệu tiếng Việt
-examples/   # Ví dụ cho từng ngôn ngữ
-mcp/        # MCP server (Node) cho AI agent
-openapi.json
+sdk/          năm SDK: nodejs (TypeScript), python, php, go, java
+docs/         hướng dẫn tiếng Anh và tiếng Việt
+examples/     mỗi ngôn ngữ một ví dụ
+mcp/          máy chủ MCP (Node.js)
+openapi.json  đặc tả của 227 endpoint
 ```
 
-## Giấy phép
+## Tài liệu
 
-MIT — xem [LICENSE](LICENSE).
+- [Bắt đầu nhanh](docs/getting-started.vi.md)
+- [Xác thực](docs/authentication.vi.md)
+- [Tham chiếu API](docs/api-reference.vi.md)
+- [Xử lý lỗi](docs/error-handling.vi.md)
+- [Phân trang và giới hạn tần suất](docs/rate-limiting.vi.md)
+- [Đặc tả OpenAPI](openapi.json)
+
+## Máy chủ MCP
+
+[`mcp/`](mcp/README.vi.md) là máy chủ Node.js cung cấp cho trợ lý AI một số công cụ gọi API này. Máy chủ chạy trên máy bạn, bằng thông tin xác thực của bạn.
+
+## Phát triển
+
+```bash
+(cd sdk/python && pip install -e ".[dev]" && pytest -q)
+(cd sdk/nodejs && npm install && npm run build)
+(cd sdk/go && go vet ./... && go test ./...)
+```
+
+CI còn kiểm tra `openapi.json` và các SDK PHP, Java.
 
 ## Hỗ trợ
 
 - Email: support@hitechcloud.vn
 - Issues: https://github.com/hitechcloudvn/hitechcloud-waf-sdk/issues
+
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE). © HiTechCloud Vietnam
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.vi.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.vi.md)
